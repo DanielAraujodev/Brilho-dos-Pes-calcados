@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pedido Confirmado - Brilho dos Pés</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700;800;900&family=Barlow+Condensed:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="sucesso">
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-top">
+    <a class="header-logo" href="index.html">
+      <img src="img/logo.png" alt="Brilho dos Pés Logo">
+      <div class="header-logo-text">
+        <span>BRILHO DOS PÉS</span>
+        <span>CALÇADOS</span>
+      </div>
+    </a>
+    <div class="header-icons">
+      <button onclick="toggleSearch()" title="Buscar">🔍</button>
+      <a href="carrinho.html" title="Carrinho" style="position:relative">
+        🛒
+        <span class="cart-badge" id="cart-badge">0</span>
+      </a>
+    </div>
+  </div>
+  <nav class="nav">
+    <ul>
+      <li><a href="index.html">Feminino</a></li>
+      <li><a href="index.html">Masculino</a></li>
+      <li><a href="index.html">Infantil</a></li>
+      <li><a href="index.html">Lançamentos</a></li>
+      <li><a href="index.html">Promoções</a></li>
+      <li><a href="index.html">Contato</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- SUCESSO -->
+<div class="sucesso-page">
+  <div class="icone">🎉</div>
+  <h2>PEDIDO CONFIRMADO!</h2>
+  <p>Obrigado pela sua compra! Você receberá a confirmação no e-mail cadastrado. Seu pedido será entregue em até 5 dias úteis.</p>
+  <a href="index.html" class="hero-btn" style="display:inline-block;margin-top:10px">Continuar Comprando</a>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="img/logo-footer.png" alt="Logo">
+      <strong style="color:var(--azul);font-size:14px">Brilho dos Pés</strong>
+      <p>Brilho dos Calçados</p>
+    </div>
+    <div class="footer-col">
+      <h4>Atendimento</h4>
+      <ul>
+        <li><a href="#">📱 99999-9999</a></li>
+        <li><a href="#">✉️ contato@brilhodospes.com</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Sobre Nós</h4>
+      <ul>
+        <li><a href="#">Políticas</a></li>
+        <li><a href="#">Minha Conta</a></li>
+        <li><a href="#">Trocas e Devoluções</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Minha Conta</h4>
+      <ul>
+        <li><a href="#">Acessar</a></li>
+        <li><a href="#">Meus Pedidos</a></li>
+        <li><a href="#">Favoritos</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="pagamentos">
+      <span>AMEX</span><span>MASTER</span><span>VISA</span><span>PIX</span>
+    </div>
+    <div class="footer-social">
+      <a href="#" title="Instagram">📷</a>
+      <a href="#" title="Facebook">📘</a>
+    </div>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="js/script.js"></script>
+</body>
+</html>

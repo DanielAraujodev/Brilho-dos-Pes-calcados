@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brilho dos Pés - Checkout</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700;800;900&family=Barlow+Condensed:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="checkout">
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-top">
+    <a class="header-logo" href="index.html">
+      <img src="img/logo.png" alt="Brilho dos Pés Logo">
+      <div class="header-logo-text">
+        <span>BRILHO DOS PÉS</span>
+        <span>CALÇADOS</span>
+      </div>
+    </a>
+    <div class="header-icons">
+      <button onclick="toggleSearch()" title="Buscar">🔍</button>
+      <a href="carrinho.html" title="Carrinho" style="position:relative">
+        🛒
+        <span class="cart-badge" id="cart-badge">0</span>
+      </a>
+    </div>
+  </div>
+  <nav class="nav">
+    <ul>
+      <li><a href="index.html">Feminino</a></li>
+      <li><a href="index.html">Masculino</a></li>
+      <li><a href="index.html">Infantil</a></li>
+      <li><a href="index.html">Lançamentos</a></li>
+      <li><a href="index.html">Promoções</a></li>
+      <li><a href="index.html">Contato</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- CHECKOUT -->
+<div class="checkout-page">
+  <h2>FINALIZAR COMPRA</h2>
+  <div class="checkout-grid">
+    <!-- Dados pessoais -->
+    <div class="checkout-section">
+      <h3>Dados Pessoais</h3>
+      <div class="form-group"><label>Nome</label><input type="text" placeholder="Seu nome completo"></div>
+      <div class="form-group"><label>CPF</label><input type="text" placeholder="000.000.000-00"></div>
+      <div class="form-group"><label>Telefone</label><input type="text" placeholder="(99) 99999-9999"></div>
+      <div class="form-group"><label>E-mail</label><input type="email" placeholder="seu@email.com"></div>
+      <h3 style="margin-top:20px">Endereço de Entrega</h3>
+      <div class="form-group"><label>CEP</label><input type="text" placeholder="00000-000"></div>
+      <div class="form-group"><label>Endereço</label><input type="text" placeholder="Rua, Avenida..."></div>
+      <div class="form-row">
+        <div class="form-group"><label>Número</label><input type="text" placeholder="Nº"></div>
+        <div class="form-group"><label>Cidade</label><input type="text" placeholder="Cidade"></div>
+      </div>
+      <div class="form-group">
+        <label>Estado</label>
+        <select>
+          <option>RJ</option><option>SP</option><option>MG</option><option>ES</option>
+          <option>BA</option><option>RS</option><option>PR</option><option>SC</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Pagamento -->
+    <div class="checkout-section">
+      <h3>Escolha o Método de Pagamento</h3>
+      <div class="pagamento-opcoes">
+        <button class="pag-btn selected" onclick="selectPag(this,'credito')">💳 Cartão de Crédito</button>
+        <button class="pag-btn" onclick="selectPag(this,'boleto')">📄 Boleto</button>
+        <button class="pag-btn" onclick="selectPag(this,'pix')">⚡ Pix</button>
+      </div>
+      <div id="form-credito">
+        <div class="form-group"><label>Número de Cartão</label><input type="text" placeholder="0000 0000 0000 0000"></div>
+        <div class="form-group"><label>Nome no Cartão</label><input type="text" placeholder="Como está no cartão"></div>
+        <div class="form-row">
+          <div class="form-group"><label>CVV</label><input type="text" placeholder="000"></div>
+          <div class="form-group"><label>Validade</label><input type="text" placeholder="MM/AA"></div>
+        </div>
+        <div class="form-group">
+          <label>Parcelamento</label>
+          <select>
+            <option>1x de R$ 189,90 (sem juros)</option>
+            <option>2x de R$ 94,95 (sem juros)</option>
+            <option>3x de R$ 63,30 (sem juros)</option>
+            <option>6x de R$ 31,65 (sem juros)</option>
+          </select>
+        </div>
+      </div>
+      <div id="form-boleto" style="display:none;text-align:center;padding:20px;">
+        <div style="font-size:48px;margin-bottom:12px">📄</div>
+        <p style="font-size:14px;color:#555">O boleto será gerado após a confirmação e enviado ao seu e-mail. Prazo de pagamento: 3 dias úteis.</p>
+      </div>
+      <div id="form-pix" style="display:none;text-align:center;padding:20px;">
+        <div style="font-size:48px;margin-bottom:12px">⚡</div>
+        <p style="font-size:14px;color:#555">O código PIX será gerado após a confirmação. Pagamento instantâneo!</p>
+      </div>
+    </div>
+
+    <!-- Resumo -->
+    <div class="checkout-section">
+      <h3>Resumo do Pedido</h3>
+      <div id="checkout-resumo-items"></div>
+      <div style="background:#f9f9f9;border-radius:8px;padding:14px;margin-top:10px;">
+        <div class="resumo-row"><span>Subtotal</span><span id="checkout-subtotal">R$ 0,00</span></div>
+        <div class="resumo-row"><span>Frete</span><span id="checkout-frete" style="color:var(--verde);font-weight:700">Grátis 🚚</span></div>
+        <div class="resumo-row total"><span>Total</span><span id="checkout-total">R$ 0,00</span></div>
+      </div>
+      <button class="btn-pagar" onclick="confirmarPagamento()">CONFIRMAR PAGAMENTO</button>
+      <div class="seguro-tag">🔒 Pagamento 100% Seguro</div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="img/logo-footer.png" alt="Logo">
+      <strong style="color:var(--azul);font-size:14px">Brilho dos Pés</strong>
+      <p>Brilho dos Calçados</p>
+    </div>
+    <div class="footer-col">
+      <h4>Atendimento</h4>
+      <ul>
+        <li><a href="#">📱 99999-9999</a></li>
+        <li><a href="#">✉️ contato@brilhodospes.com</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Sobre Nós</h4>
+      <ul>
+        <li><a href="#">Políticas</a></li>
+        <li><a href="#">Minha Conta</a></li>
+        <li><a href="#">Trocas e Devoluções</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Minha Conta</h4>
+      <ul>
+        <li><a href="#">Acessar</a></li>
+        <li><a href="#">Meus Pedidos</a></li>
+        <li><a href="#">Favoritos</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="pagamentos">
+      <span>AMEX</span><span>MASTER</span><span>VISA</span><span>PIX</span>
+    </div>
+    <div class="footer-social">
+      <a href="#" title="Instagram">📷</a>
+      <a href="#" title="Facebook">📘</a>
+    </div>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="js/script.js"></script>
+</body>
+</html>

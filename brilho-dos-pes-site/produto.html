@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brilho dos Pés - Produto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700;800;900&family=Barlow+Condensed:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="produto">
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-top">
+    <a class="header-logo" href="index.html">
+      <img src="img/logo.png" alt="Brilho dos Pés Logo">
+      <div class="header-logo-text">
+        <span>BRILHO DOS PÉS</span>
+        <span>CALÇADOS</span>
+      </div>
+    </a>
+    <div class="header-icons">
+      <button onclick="toggleSearch()" title="Buscar">🔍</button>
+      <a href="carrinho.html" title="Carrinho" style="position:relative">
+        🛒
+        <span class="cart-badge" id="cart-badge">0</span>
+      </a>
+    </div>
+  </div>
+  <nav class="nav">
+    <ul>
+      <li><a href="index.html">Feminino</a></li>
+      <li><a href="index.html">Masculino</a></li>
+      <li><a href="index.html">Infantil</a></li>
+      <li><a href="index.html">Lançamentos</a></li>
+      <li><a href="index.html">Promoções</a></li>
+      <li><a href="index.html">Contato</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- PRODUTO DETAIL -->
+<div class="breadcrumb">
+  <a href="index.html">Home</a>
+  <span>›</span>
+  <span id="bread-cat">Tênis</span>
+  <span>›</span>
+  <span id="bread-prod">Produto</span>
+</div>
+<div class="prod-detail" id="prod-detail-content"></div>
+
+<!-- Você também pode gostar -->
+<div style="max-width:1200px;margin:0 auto;padding:0 20px 30px;">
+  <div class="section-header">
+    <h2>VOCÊ TAMBÉM PODE GOSTAR</h2>
+  </div>
+  <div class="produtos-grid" id="grid-relacionados"></div>
+</div>
+
+<!-- Avaliações -->
+<div class="avaliacoes">
+  <h2>AVALIAÇÕES DO PRODUTO (5.0 Estrelas – 28 Comentários)</h2>
+  <div class="avaliacao-item">
+    <div class="av-avatar">M</div>
+    <div class="av-content">
+      <h4>Maria S. ⭐⭐⭐⭐⭐ <span class="av-verificado">✔ Verificado</span></h4>
+      <div class="av-meta">Confortável e Lindo. (10/05/2024)</div>
+      <p>O tênis é super leve e o design é incrível. Recomendo muito!</p>
+    </div>
+  </div>
+  <div class="avaliacao-item">
+    <div class="av-avatar" style="background:#F5C000;color:var(--azul)">J</div>
+    <div class="av-content">
+      <h4>João P. ⭐⭐⭐⭐⭐ <span class="av-verificado">✔ Verificado</span></h4>
+      <div class="av-meta">Excelente Qualidade. (12/05/2024)</div>
+      <p>Material de primeira, acabamento impecável. A entrega foi rápida.</p>
+    </div>
+  </div>
+  <div class="avaliacao-item">
+    <div class="av-avatar" style="background:#6B7280;color:#fff">A</div>
+    <div class="av-content">
+      <h4>Ana C. ⭐⭐⭐⭐ <span class="av-verificado">✔ Verificado</span></h4>
+      <div class="av-meta">Lindo, mas Justo. (15/05/2024)</div>
+      <p>Design maravilhoso, mas achei o tamanho 39 um pouco pequeno. Tive que trocar pelo 40, que ficou ótimo.</p>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="img/logo-footer.png" alt="Logo">
+      <strong style="color:var(--azul);font-size:14px">Brilho dos Pés</strong>
+      <p>Brilho dos Calçados</p>
+    </div>
+    <div class="footer-col">
+      <h4>Atendimento</h4>
+      <ul>
+        <li><a href="#">📱 99999-9999</a></li>
+        <li><a href="#">✉️ contato@brilhodospes.com</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Sobre Nós</h4>
+      <ul>
+        <li><a href="#">Políticas</a></li>
+        <li><a href="#">Minha Conta</a></li>
+        <li><a href="#">Trocas e Devoluções</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Minha Conta</h4>
+      <ul>
+        <li><a href="#">Acessar</a></li>
+        <li><a href="#">Meus Pedidos</a></li>
+        <li><a href="#">Favoritos</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="pagamentos">
+      <span>AMEX</span><span>MASTER</span><span>VISA</span><span>PIX</span>
+    </div>
+    <div class="footer-social">
+      <a href="#" title="Instagram">📷</a>
+      <a href="#" title="Facebook">📘</a>
+    </div>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="js/script.js"></script>
+</body>
+</html>

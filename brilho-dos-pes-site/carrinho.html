@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brilho dos Pés - Carrinho</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700;800;900&family=Barlow+Condensed:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="carrinho">
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-top">
+    <a class="header-logo" href="index.html">
+      <img src="img/logo.png" alt="Brilho dos Pés Logo">
+      <div class="header-logo-text">
+        <span>BRILHO DOS PÉS</span>
+        <span>CALÇADOS</span>
+      </div>
+    </a>
+    <div class="header-icons">
+      <button onclick="toggleSearch()" title="Buscar">🔍</button>
+      <a href="carrinho.html" title="Carrinho" style="position:relative">
+        🛒
+        <span class="cart-badge" id="cart-badge">0</span>
+      </a>
+    </div>
+  </div>
+  <nav class="nav">
+    <ul>
+      <li><a href="index.html">Feminino</a></li>
+      <li><a href="index.html">Masculino</a></li>
+      <li><a href="index.html">Infantil</a></li>
+      <li><a href="index.html">Lançamentos</a></li>
+      <li><a href="index.html">Promoções</a></li>
+      <li><a href="index.html">Contato</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- CARRINHO -->
+<div class="carrinho-page">
+  <h2>SEU CARRINHO DE COMPRAS</h2>
+  <div id="carrinho-vazio" style="text-align:center;padding:60px 0;display:none">
+    <div style="font-size:64px;margin-bottom:16px;">🛒</div>
+    <h3 style="font-size:20px;margin-bottom:8px;">Seu carrinho está vazio</h3>
+    <p style="color:#777;margin-bottom:24px;">Adicione produtos incríveis!</p>
+    <a href="index.html" class="hero-btn">Ver Produtos</a>
+  </div>
+  <div id="carrinho-content">
+    <div id="frete-banner-cart" style="display:none" class="frete-ativo">
+      <span>🚚</span>
+      <div>
+        <strong style="font-size:14px;color:var(--azul)">PARABÉNS! FRETE GRÁTIS ATIVADO</strong><br>
+        <span>(Sua compra superou R$ 200,00)</span>
+      </div>
+    </div>
+    <div style="overflow-x:auto">
+      <table class="carrinho-table">
+        <thead><tr><th>Item</th><th>Nome</th><th>Quantidade</th><th>Preço</th><th>Total</th><th></th></tr></thead>
+        <tbody id="carrinho-tbody"></tbody>
+      </table>
+    </div>
+    <div class="resumo-box" style="margin-top:24px">
+      <h3>RESUMO DO PEDIDO</h3>
+      <div class="resumo-row"><span>Subtotal</span><span id="resumo-subtotal">R$ 0,00</span></div>
+      <div class="resumo-row"><span>Frete</span><span id="resumo-frete">—</span></div>
+      <div class="resumo-row total"><span>Total</span><span id="resumo-total">R$ 0,00</span></div>
+      <a class="btn-finalizar" href="checkout.html">FINALIZAR COMPRA</a>
+      <a class="btn-continuar" href="index.html">Continuar Comprando</a>
+    </div>
+  </div>
+</div>
+
+<!-- Sugestões -->
+<div style="max-width:900px;margin:0 auto;padding:0 20px 40px;">
+  <div class="section-header"><h2>Lançamentos</h2></div>
+  <div class="produtos-grid" id="grid-cart-sug"></div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="img/logo-footer.png" alt="Logo">
+      <strong style="color:var(--azul);font-size:14px">Brilho dos Pés</strong>
+      <p>Brilho dos Calçados</p>
+    </div>
+    <div class="footer-col">
+      <h4>Atendimento</h4>
+      <ul>
+        <li><a href="#">📱 99999-9999</a></li>
+        <li><a href="#">✉️ contato@brilhodospes.com</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Sobre Nós</h4>
+      <ul>
+        <li><a href="#">Políticas</a></li>
+        <li><a href="#">Minha Conta</a></li>
+        <li><a href="#">Trocas e Devoluções</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Minha Conta</h4>
+      <ul>
+        <li><a href="#">Acessar</a></li>
+        <li><a href="#">Meus Pedidos</a></li>
+        <li><a href="#">Favoritos</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="pagamentos">
+      <span>AMEX</span><span>MASTER</span><span>VISA</span><span>PIX</span>
+    </div>
+    <div class="footer-social">
+      <a href="#" title="Instagram">📷</a>
+      <a href="#" title="Facebook">📘</a>
+    </div>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
