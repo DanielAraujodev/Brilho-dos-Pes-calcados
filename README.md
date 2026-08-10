@@ -20,13 +20,11 @@ Não precisa de servidor nem banco de dados: é só abrir o `index.html` no nave
 
 ## Estrutura
 
-```
-index.html      página inicial / catálogo
-produto.html    detalhe do produto (recebe o id pela URL: produto.html?id=1)
-carrinho.html   carrinho de compras
-checkout.html   finalizar compra
-sucesso.html    confirmação do pedido
-css/style.css
-js/script.js
-img/
-```
+- `index.html` — página inicial / catálogo
+- `produto.html` — detalhe do produto (recebe o id pela URL: produto.html?id=1)
+- `carrinho.html` — carrinho de compras
+- `checkout.html` — finalizar compra
+- `sucesso.html` — confirmação do pedido
+- `css/style.css`
+- `js/script.js`
+- `img/` — imagens do site
